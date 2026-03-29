@@ -4,3 +4,32 @@
 <button (click)="inc()">+</button>
 <button (click)="dec()">-</button>
 <button (click)="reset()">Reset</button>
+
+
+<hr>
+
+<h2>NgRx with Forms</h2>
+
+@if(form$ | async; as form){
+  <input
+    type="text"
+    placeholder="Enter Name"
+    [value]="form.name"
+    (input)="updateField('name',$event.target.value)"
+  >
+  <br> <br>
+   <input
+    type="email"
+    placeholder="Enter email"
+    [value]="form.email"
+    (input)="updateField('email',$event.target.value)"
+  >
+  <br> <br>
+
+  <button (click)="resetForm()">Reset Form</button>
+
+  <hr>
+
+  <h4>Form Preview</h4>
+  <pre>{{form | json}}</pre>
+}

@@ -4,6 +4,8 @@ import { decrement, increment, reset } from './store/counter.actions';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { counterFeature } from './store/counter.feature';
+import { formFeature } from './form/form.feature';
+import { resetForm, updateFormField } from './form/form.action';
 
 
 @Component({
@@ -15,8 +17,12 @@ import { counterFeature } from './store/counter.feature';
 export class App {
  
   counter$! :Observable<number>;
+
+  form$ : Observable<{name:string; email:string}>;
+
   constructor(private store:Store){
     this.counter$=this.store.select(counterFeature.selectCounterState);
+    this.form$=this.store.select(formFeature.selectFormState);
   }
 
     inc(){
@@ -30,4 +36,15 @@ export class App {
     reset(){
       this.store.dispatch(reset());
     }
+
+
+    updateField(field:'name' | 'email',value:string){
+      this.store.dispatch(updateFormField({field,value}));
+    }
+
+    resetForm(){
+      this.store.dispatch(resetForm());
+    }
+
+
 }
